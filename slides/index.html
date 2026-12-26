@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAD - Testautomatisering in de praktijk</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="scanline" aria-hidden="true"></div>
+  <main class="deck" aria-label="Presentatie">
+    <section class="slide title-slide active" data-title="GAD testlab">
+      <div class="grid-bg"></div>
+      <div class="title-copy">
+        <div class="eyebrow"><span class="status-dot"></span> INTENTIONALLY VULNERABLE SANDBOX</div>
+        <h1>TEST<br><span>AUTOMATISERING</span></h1>
+        <p>GUI · REST API · WebSockets · Microservices · Bug hunting</p>
+      </div>
+      <aside class="title-panel">
+        <img src="../assets/gad-header.png" alt="GAD header">
+        <div class="challenge">CHALLENGE_01</div>
+        <div class="terminal">
+          <span>$ npm run test</span>
+          <span class="ok">✓ 57 API/DOM suites loaded</span>
+        </div>
+      </aside>
+    </section>
+
+    <section class="slide" data-title="Wat kun je testen?">
+      <header><span>01</span><h2>Wat kun je in GAD testen?</h2></header>
+      <div class="card-grid four">
+        <article class="card accent-orange">
+          <div class="card-icon">GUI</div>
+          <h3>Browser</h3>
+          <p>Locators, waits, uploads, iframe, shadow DOM, canvas en responsive gedrag.</p>
+          <small>180+ oefeningpagina's</small>
+        </article>
+        <article class="card accent-cyan">
+          <div class="card-icon">API</div>
+          <h3>REST</h3>
+          <p>Statuscodes, payloads, auth, CRUD, validatie en foutafhandeling.</p>
+          <small>Swagger · Supertest · Vitest</small>
+        </article>
+        <article class="card accent-lime">
+          <div class="card-icon">WS</div>
+          <h3>Realtime</h3>
+          <p>WebSocket events, chat, state en servergedrag onder gelijktijdige calls.</p>
+          <small>Race & concurrency probes</small>
+        </article>
+        <article class="card accent-purple">
+          <div class="card-icon">QA</div>
+          <h3>Kwaliteit</h3>
+          <p>Exploratory testing, visual checks, accessibility, security and negative tests.</p>
+          <small>Deliberate bugs · feature flags</small>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Teststrategie">
+      <header><span>02</span><h2>Teststrategie: begin klein, stijg op</h2></header>
+      <div class="pyramid">
+        <div class="level level-1"><strong>E2E & exploratief</strong><small>browser · workflows · risico</small></div>
+        <div class="level level-2"><strong>Integratie & API</strong><small>Supertest · GraphQL · WebSockets</small></div>
+        <div class="level level-3"><strong>Unit & schema</strong><small>helpers · validators · database functies</small></div>
+      </div>
+      <div class="callout"><b>GAD-principle</b><span>Automatiseer de feedbackloop: snel en dicht bij de defectbron.</span></div>
+    </section>
+
+    <section class="slide" data-title="Mocha suite">
+      <header><span>03</span><h2>Mocha + Chai + Supertest</h2></header>
+      <div class="split">
+        <div class="code-window">
+          <div class="code-top"><i></i><i></i><i></i><span>login.spec.js</span></div>
+<pre><code>describe("Endpoint /login", () => {
+  it("valid login", async () => {
+    const user = generateValidUserLoginData();
+    const response = await request.post("/api/login")
+      .send(user);
+
+    expect(response.status).to.equal(200);
+  });
+});</code></pre>
+        </div>
+        <div class="fact-stack">
+          <article><b>57</b><span>spec-bestanden</span></article>
+          <article><b>Mocha</b><span>test lifecycle</span></article>
+          <article><b>Chai</b><span>leesbare asserts</span></article>
+          <article><b>Supertest</b><span>HTTP-requests</span></article>
+        </div>
+      </div>
+      <div class="command-bar"><code>cd tests && npm test</code><span>alle API-tests</span></div>
+    </section>
+
+    <section class="slide" data-title="Vitest suite">
+      <header><span>04</span><h2>Vitest: snelheid + concurrency</h2></header>
+      <div class="race-layout">
+        <div class="race-track">
+          <div class="runner"><b>POST</b><span>/gads</span><i></i></div>
+          <div class="runner"><b>LIKE</b><span>/gads/:id/like</span><i></i></div>
+          <div class="runner"><b>PUT</b><span>/users/:id/profile</span><i></i></div>
+        </div>
+        <div class="race-copy">
+          <div class="eyebrow">RACE DETECTED</div>
+          <h3>State moet consistent blijven</h3>
+          <ul>
+            <li>serial gad-creaties behouden alle data</li>
+            <li>double like/bookmark/blockeren herhalingen</li>
+            <li>parallelle profielupdates behouden losse velden</li>
+          </ul>
+        </div>
+      </div>
+      <div class="command-bar"><code>cd test-vitest && npm run test:gadtalk</code><span>GadTalk race suite</span></div>
+    </section>
+
+    <section class="slide" data-title="Unit en schema">
+      <header><span>05</span><h2>Unit, helpers en contracttests</h2></header>
+      <div class="card-grid three">
+        <article class="card">
+          <div class="tag">UNIT</div>
+          <h3>Pure functies</h3>
+          <p>Vergelijk database-objecten, detecteer ontbrekende keys en test geneste lijsten.</p>
+        </article>
+        <article class="card">
+          <div class="tag cyan">SCHEMA</div>
+          <h3>API-contract</h3>
+          <p>Valideer OpenAPI-specificaties en voorkom onverwachte contractbreuken.</p>
+        </article>
+        <article class="card">
+          <div class="tag lime">DATA</div>
+          <h3>Fixtures</h3>
+          <p>Faker, vaste testaccounts en database-restore endpoints maken data voorspelbaar.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Browser Challenges">
+      <header><span>06</span><h2>GUI-challenges: de locators kiezen maat</h2></header>
+      <div class="challenge-grid">
+        <article><b>01</b><h3>Dynamic elements</h3><p>Randomen IDs, delays en hidden state</p></article>
+        <article><b>02</b><h3>Containers</h3><p>iframes, shadow DOM en nested tables</p></article>
+        <article><b>03</b><h3>Interactions</h3><p>Drag/drop, uploads, downloads en canvas</p></article>
+        <article><b>04</b><h3>Network</h3><p>Responses, polls, WebSockets en GraphQL</p></article>
+        <article><b>05</b><h3>A11y & visual</h3><p>State, contrast, screenshots en regressie</p></article>
+        <article><b>06</b><h3>Negative flows</h3><p>Disabled, absent, expired en invalid data</p></article>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Dataleven">
+      <header><span>07</span><h2>Van database naar betrouwbare test</h2></header>
+      <div class="lifecycle">
+        <div><span>1</span><b>Restore</b><small>/api/restoreTestDB</small></div>
+        <div class="arrow">→</div>
+        <div><span>2</span><b>Arrange</b><small>faker + fixed fixtures</small></div>
+        <div class="arrow">→</div>
+        <div><span>3</span><b>Act</b><small>Supertest / Vitest</small></div>
+        <div class="arrow">→</div>
+        <div><span>4</span><b>Assert</b><small>status + body + state</small></div>
+      </div>
+      <div class="warning">
+        <span>!</span>
+        <p><b>Isolation is geen optie.</b> Reset gedeelde data voor suites die database of race state wijzigen.</p>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Commando's">
+      <header><span>08</span><h2>Welke suite draai je wanneer?</h2></header>
+      <table class="command-table">
+        <thead><tr><th>Doel</th><th>Commando</th><th>Wanneer</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill orange">ALL</span> Alle Mocha-tests</td><td><code>npm test</code></td><td>voor merge / nightly</td></tr>
+          <tr><td><span class="pill cyan">API</span> Domein subset</td><td><code>npm run test-practice</code></td><td>tijdens featurewerk</td></tr>
+          <tr><td><span class="pill lime">VITEST</span> GadTalk races</td><td><code>npm run test:gadtalk</code></td><td>state & concurrency</td></tr>
+          <tr><td><span class="pill purple">JEST</span> Legacy runner</td><td><code>npm run test-jest</code></td><td>vergelijkende oefening</td></tr>
+          <tr><td><span class="pill red">SCHEMA</span> OpenAPI</td><td><code>npm run test-schema</code></td><td>bij API wijzigingen</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Alle commando's draaien vanuit hun eigen subdirectory: <code>tests</code> of <code>test-vitest</code>.</p>
+    </section>
+
+    <section class="slide" data-title="Bug flags">
+      <header><span>09</span><h2>Controleerbare variabelen = betere experimenten</h2></header>
+      <div class="control-layout">
+        <div class="control-panel">
+          <div class="panel-head"><span>GAD CONTROL</span><i>● LIVE</i></div>
+          <label><span>Feature flags</span><b class="switch on"></b></label>
+          <label><span>Bug flags</span><b class="switch on"></b></label>
+          <label><span>Read-only mode</span><b class="switch"></b></label>
+          <label><span>Custom dataset</span><b class="switch on"></b></label>
+        </div>
+        <div class="control-copy">
+          <h3>Één app, meerdere scenario's</h3>
+          <ul>
+            <li>toggable bugs voor negatieve validatie</li>
+            <li>tiny, big, empty en interview datasets</li>
+            <li>SSL, read-only en eigen poort instellen</li>
+            <li>herhaalbare workshopopdrachten</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Leerpad">
+      <header><span>10</span><h2>Van tester naar automation engineer</h2></header>
+      <div class="roadmap">
+        <article><small>LEVEL 1</small><b>Observe</b><p>Swagger lezen · endpoints proberen · data resetten</p></article>
+        <article><small>LEVEL 2</small><b>Assert</b><p>Status, headers, body en databaseconsistentie testen</p></article>
+        <article><small>LEVEL 3</small><b>Automate</b><p>Fixtures, helpers, parametrisering en runners bouwen</p></article>
+        <article><small>LEVEL 4</small><b>Diagnose</b><p>Races, flaky tests, regressies en defectkeuzematrix</p></article>
+      </div>
+    </section>
+
+    <section class="slide final-slide" data-title="Start">
+      <div class="final-grid"></div>
+      <div class="final-copy">
+        <div class="eyebrow"><span class="status-dot"></span> SERVER READY</div>
+        <h2>START.<br><span>BREKEN.</span><br>ANALYSEREN.</h2>
+        <div class="final-command"><b>$</b> npm run start</div>
+        <p>Open <strong>http://localhost:3000</strong> en kies je eerste challenge.</p>
+      </div>
+      <div class="scorecard">
+        <span>GAD / TESTLAB</span>
+        <b>180+</b>
+        <small>PRACTICE PAGES</small>
+        <div class="score-line"></div>
+        <div class="score-meta"><span>57<br><small>MOCHA SPECS</small></span><span>10+<br><small>SUB-APPS</small></span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="deck-ui">
+    <button id="prev" aria-label="Vorige slide">←</button>
+    <div class="progress"><span id="progress"></span></div>
+    <span id="counter">01 / 11</span>
+    <button id="next" aria-label="Volgende slide">→</button>
+  </footer>
+  <script src="./script.js"></script>
+</body>
+</html>

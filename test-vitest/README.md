@@ -1,186 +1,179 @@
-# Test Server Configuration
+# Test server configureren
 
-This directory contains the test setup for the API server with configurable settings.
+Deze map bevat de testconfiguratie voor de API-server. Instellingen kunnen op meerdere manieren worden opgegeven.
 
-## Configuration Options
+## Voorkeursvolgorde
 
-The test server can be configured through multiple methods with the following priority order:
+1. Omgevingsvariabelen, bijvoorbeeld uit een `.env`-bestand of uit het systeem
+2. Standaardwaarden
 
-1. **Environment Variables** (from .env file or system)
-2. **Default Values** (lowest priority)
+## Beschikbare configuratieopties
 
-### Available Configuration Options
+| Optie | Omgevingsvariabele | Standaardwaarde | Beschrijving |
+|---|---|---|---|
+| Host | `TEST_SERVER_HOST` | `localhost` | Serverhost |
+| Poort | `TEST_SERVER_PORT` | `3002` | Serverpoort |
+| Base URL | `TEST_SERVER_BASE_URL` | Automatisch gegenereerd | Volledige server URL |
+| Start timeout | `TEST_SERVER_START_TIMEOUT` | `30000` | Wachttijd voor serverstart in milliseconden |
+| Debug mode | `TEST_SERVER_DEBUG` | `false` | Schakelt uitgebreide logging in |
 
-| Option | Environment Variable | Default | Description |
-|--------|---------------------|---------|-------------|
-| Host | `TEST_SERVER_HOST` | `localhost` | Server host address |
-| Port | `TEST_SERVER_PORT` | `3002` | Server port number |
-| Base URL | `TEST_SERVER_BASE_URL` | Auto-generated | Full server URL |
-| Start Timeout | `TEST_SERVER_START_TIMEOUT` | `30000` | Server start timeout (ms) |
-| Debug Mode | `TEST_SERVER_DEBUG` | `false` | Enable debug logging |
+## Voorbeelden
 
-## Usage Examples
+### Omgevingsvariabelen gebruiken
 
-### 1. Using Environment Variables
-
-Create a `.env` file in the `test-vitest` directory:
+Maak in de map `test-vitest` een `.env`-bestand:
 
 ```bash
-# Copy the example file
+# Kopieer het voorbeeld
 cp env.example .env
 
-# Edit the .env file with your settings
+# Pas de gewenste configuratie aan
 TEST_SERVER_HOST=127.0.0.1
 TEST_SERVER_PORT=3003
 TEST_SERVER_DEBUG=true
 ```
 
-### 2. Using System Environment Variables
+### Instellingen via het systeem instellen
 
 ```bash
-# Set environment variables before running tests
 export TEST_SERVER_PORT=3003
 export TEST_SERVER_DEBUG=true
 npm test
+```
 
-# Or set them inline
+Ook op één regel kan dit:
+
+```bash
 TEST_SERVER_PORT=3003 TEST_SERVER_DEBUG=true npm test
 ```
 
-### 3. Using Predefined Scripts
+### Vooraf gedefinieerde scripts
+
+Start de server met de standaardinstellingen:
 
 ```bash
-# Start server with default settings
 npm run start-server
-
-# Run tests with current configuration
 npm test
+```
 
-# Run tests with custom port
+Gebruik een aangepaste poort:
+
+```bash
 npm run test:port-3003
 npm run test:port-3004
+```
 
-# Run tests with debug mode
+Schakel debug mode in:
+
+```bash
 npm run test:debug
+```
 
-# Run tests with custom host and port
+Gebruik een aangepaste host en poort:
+
+```bash
 npm run test:custom-host
+```
 
-# Start server with debug mode
-npm run start-server:debug
+Start de server op een andere poort:
 
-# Start server with custom port
+```bash
 npm run start-server:port-3003
 ```
 
-### 4. Programmatic Usage
+### Programmatisch gebruiken
 
 ```javascript
 import serverManager from './tests/helpers/server-manager.js'
 import { updateConfig } from './config.js'
 
-// Update configuration programmatically
 updateConfig('port', 3003)
 updateConfig('host', '127.0.0.1')
 updateConfig('debug', true)
 
-// Start server with updated config
 const baseUrl = await serverManager.startServer()
-console.log('Server running at:', baseUrl)
+console.log('Server draait op:', baseUrl)
 ```
 
-## Available NPM Scripts
+## Beschikbare NPM scripts
 
-| Script | Description | Environment Variables Set |
-|--------|-------------|--------------------------|
-| `npm test` | Run tests with default settings | None (uses defaults) |
-| `npm run test:port-3003` | Run tests on port 3003 | `TEST_SERVER_PORT=3003` |
-| `npm run test:port-3004` | Run tests on port 3004 | `TEST_SERVER_PORT=3004` |
-| `npm run test:debug` | Run tests with debug mode | `TEST_SERVER_DEBUG=true` |
-| `npm run test:custom-host` | Run tests with custom host | `TEST_SERVER_HOST=127.0.0.1 TEST_SERVER_PORT=3003` |
-| `npm run start-server` | Start server with default settings | None (uses defaults) |
-| `npm run start-server:debug` | Start server with debug mode | `TEST_SERVER_DEBUG=true` |
-| `npm run start-server:port-3003` | Start server on port 3003 | `TEST_SERVER_PORT=3003` |
+| Script | Beschrijving | Ingestelde omgevingsvariabelen |
+|---|---|---|
+| `npm test` | Voert tests uit met de standaardinstellingen | Geen |
+| `npm run test:port-3003` | Voert tests uit op poort 3003 | `TEST_SERVER_PORT=3003` |
+| `npm run test:port-3004` | Voert tests uit op poort 3004 | `TEST_SERVER_PORT=3004` |
+| `npm run test:debug` | Voert tests uit met debug mode | `TEST_SERVER_DEBUG=true` |
+| `npm run test:custom-host` | Gebruikt host `127.0.0.1` en poort 3003 | `TEST_SERVER_HOST=127.0.0.1 TEST_SERVER_PORT=3003` |
+| `npm run start-server` | Start de server met de standaardinstellingen | Geen |
+| `npm run start-server:debug` | Start de server met debug mode | `TEST_SERVER_DEBUG=true` |
+| `npm run start-server:port-3003` | Start de server op poort 3003 | `TEST_SERVER_PORT=3003` |
 
-## Configuration Priority
+## Prioriteit van configuratie
 
-The configuration system follows this priority order:
+De configuratie wordt in deze volgorde toegepast:
 
-1. **Environment variables** (e.g., `TEST_SERVER_PORT=3003`)
-2. **Default values** (hardcoded in config.js)
+1. Omgevingsvariabelen, zoals `TEST_SERVER_PORT=3003`
+2. Vaste standaardwaarden in `config.js`
 
-## Environment File Setup
+## `.env`-bestand instellen
 
-1. Copy the example file: `cp env.example .env`
-2. Edit `.env` with your preferred settings
-3. The `.env` file will be automatically loaded by the configuration system
+1. Kopieer het voorbeeldbestand: `cp env.example .env`
+2. Pas de gewenste instellingen aan in `.env`
+3. Het bestand wordt automatisch geladen bij het starten van de tests
 
-## Debug Mode
+## Debug mode
 
-When debug mode is enabled (`TEST_SERVER_DEBUG=true`), the system will:
+Als debug mode actief is (`TEST_SERVER_DEBUG=true`), worden onder meer het volgende getoond:
 
-- Log detailed configuration information
-- Show server startup progress
-- Display additional diagnostic information
+- Gedetailleerde configuratie-informatie
+- Voortgang van het starten van de server
+- Aanvullende diagnostische informatie
 
-## Examples
+## Basisgebruik
 
-### Basic Usage
 ```bash
-# Default settings (localhost:3002)
+# Standaardinstellingen (localhost:3002)
 npm test
 
-# With custom port via environment variable
+# Aangepaste poort via een omgevingsvariabele
 TEST_SERVER_PORT=3003 npm test
 
-# With custom host and port
+# Aangepaste host en poort
 TEST_SERVER_HOST=127.0.0.1 TEST_SERVER_PORT=3003 npm test
 
-# With debug mode
+# Debug mode
 TEST_SERVER_DEBUG=true npm test
 ```
 
-### Using Predefined Scripts
+## Geavanceerd gebruik
+
 ```bash
-# Quick port changes
-npm run test:port-3003
-npm run test:port-3004
-
-# Debug mode
-npm run test:debug
-
-# Custom host
-npm run test:custom-host
-
-# Server with debug
-npm run start-server:debug
-```
-
-### Advanced Usage
-```bash
-# Custom base URL
+# Aangepaste base URL
 TEST_SERVER_BASE_URL=http://localhost:3003 npm test
 
-# Custom timeout
+# Aangepaste start timeout
 TEST_SERVER_START_TIMEOUT=60000 npm test
 
-# Multiple options
+# Meerdere opties combineren
 TEST_SERVER_HOST=127.0.0.1 TEST_SERVER_PORT=3003 TEST_SERVER_DEBUG=true npm test
 ```
 
-## Troubleshooting
+## Problemen oplossen
 
-### Server Won't Start
-- Check if the port is already in use
-- Verify the host is accessible
-- Increase the start timeout if needed
+### De server start niet
 
-### Configuration Not Applied
-- Check that environment variables are properly set
-- Verify the `.env` file is in the correct location
-- Ensure environment variables are set before running commands
+- Controleer of de poort al in gebruik is
+- Controleer of de host bereikbaar is
+- Verhoog de start timeout indien nodig
 
-### Debug Information
-- Enable debug mode to see detailed configuration
-- Check console output for configuration values
-- Verify environment variable loading 
+### De configuratie wordt niet toegepast
+
+- Controleer of de omgevingsvariabelen correct zijn ingesteld
+- Controleer of het `.env`-bestand op de juiste locatie staat
+- Stel de omgevingsvariabelen in voordat je de tests start
+
+### Diagnostische informatie bekijken
+
+- Schakel debug mode in voor aanvullende informatie
+- Controleer de uitvoer in de console
+- Controleer of het `.env`-bestand wordt geladen

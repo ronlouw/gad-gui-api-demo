@@ -1,31 +1,29 @@
-# About
+# Over deze tests
 
-Tests for **🦎 GAD**. Based on:
+De tests voor **🦎 GAD** zijn gebaseerd op:
 
-- mocha
-- chai
-- supertest
+- Mocha
+- Chai
+- Supertest
 
-# How to
+## Testen uitvoeren
 
-Run following commands.
+Installeer eerst de afhankelijkheden:
 
-First install modules:
-
-```
+```bash
 npm i
 ```
 
-and then run tests:
+Voer daarna alle tests uit:
 
-```
+```bash
 npm run test
 ```
 
-# ESlint
+## ESLint
 
-To check problems run:
+Controleer JavaScript- en HTML-bestanden op lintproblemen:
 
-```
+```bash
 npx eslint . --ext .js --ext .html --max-warnings=0
 ```

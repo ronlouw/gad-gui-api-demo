@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="./assets/readme/hero.svg" alt="GAD — GUI · API · DEMO. The app built to be broken, on purpose." width="100%"/>
+<img src="./assets/readme/hero.svg" alt="GAD — GUI · API · DEMO. De app die bewust kapot moet kunnen." width="100%"/>
 
 <br/>
 
@@ -11,25 +11,25 @@
 <a href="https://hub.docker.com/r/jaktestowac/gad"><img src="https://img.shields.io/docker/pulls/jaktestowac/gad?style=for-the-badge&logo=docker&logoColor=white&label=docker%20pulls&labelColor=1a1033&color=0369a1" alt="Docker pulls"/></a>
 <a href="https://discord.gg/mUAqQ7FUaZ"><img src="https://img.shields.io/badge/discord-join%20us-5b3fd6?style=for-the-badge&logo=discord&logoColor=white&labelColor=1a1033" alt="Discord"/></a>
 
-<a href="https://github.com/jaktestowac/gad-gui-api-demo/releases"><img src="https://img.shields.io/github/package-json/v/jaktestowac/gad-gui-api-demo?style=for-the-badge&label=version&labelColor=1a1033&color=c2185b" alt="Version"/></a>
+<a href="https://github.com/jaktestowac/gad-gui-api-demo/releases"><img src="https://img.shields.io/github/package-json/v/jaktestowac/gad-gui-api-demo?style=for-the-badge&label=version&labelColor=1a1033&color=c2185b" alt="Versie"/></a>
 <a href="https://nodejs.org"><img src="https://img.shields.io/badge/node-20%20%7C%2022-1b7f3b?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=1a1033" alt="Node.js 20 | 22"/></a>
-<a href="./LICENSE"><img src="https://img.shields.io/github/license/jaktestowac/gad-gui-api-demo?style=for-the-badge&labelColor=1a1033&color=c2185b" alt="License"/></a>
+<a href="./LICENSE"><img src="https://img.shields.io/github/license/jaktestowac/gad-gui-api-demo?style=for-the-badge&labelColor=1a1033&color=c2185b" alt="Licentie"/></a>
 
 <br/>
 
-**🇬🇧 [English](./README.md)** &nbsp;·&nbsp; 🇵🇱 [Polski](./README.pl.md)
+**🇳🇱 [Nederlands](./README.md)** &nbsp;·&nbsp; 🇬🇧 [English](https://github.com/jaktestowac/gad-gui-api-demo) &nbsp;·&nbsp; 🇵🇱 [Polski](https://github.com/jaktestowac/gad-gui-api-demo)
 
 <br/>
 
-### 🦎 A playground app for testers, packed with deliberate bugs 🐛
+### 🦎 Een speelveld voor testers, vol bewust ingebouwde bugs 🐛
 
-<sub>GUI · REST API · WebSockets · Swagger · feature flags · bug flags · games · and some <b>serious design flaws</b>. Can you spot them? 😉</sub>
+<sub>GUI · REST API · WebSockets · Swagger · feature flags · bug flags · games · en enkele <b>serieuze designfouten</b>. Kun jij ze vinden? 😉</sub>
 
 </div>
 
 <img src="./assets/readme/divider.svg" width="100%" alt=""/>
 
-## ⚡ Quick start
+## ⚡ Snel aan de slag
 
 ```bash
 git clone https://github.com/jaktestowac/gad-gui-api-demo.git
@@ -39,34 +39,34 @@ npm run start
 ```
 
 > [!IMPORTANT]
-> Open **[http://localhost:3000](http://localhost:3000)** and start testing and automating **🦎 GAD**.
+> Open **[http://localhost:3000](http://localhost:3000)** en begin met testen en automatiseren in **🦎 GAD**.
 >
-> Prefer containers? &nbsp;`docker run -p 3000:3000 -d jaktestowac/gad`
+> Voorkeur voor containers? &nbsp;`docker run -p 3000:3000 -d jaktestowac/gad`
 
-<img src="./assets/readme/stats.svg" width="100%" alt="GAD in numbers"/>
+<img src="./assets/readme/stats.svg" width="100%" alt="GAD in cijfers"/>
 
-## 🧭 Table of Contents
+## 🧭 Inhoud
 
 <table>
 <tr>
 <td valign="top">
 
-**🚀 Explore**
+**🚀 Verkennen**
 
-- [What is GAD?](#-what-is-gad)
-- [Module map](#module-map)
-- [Features](#-features)
+- [Wat is GAD?](#-wat-is-gad)
+- [Moduleoverzicht](#moduleoverzicht)
+- [Functionaliteit](#-functionaliteit)
 
 </td>
 <td valign="top">
 
-**🛠️ Deploy**
+**🛠️ Uitrollen**
 
-- [Local](#-deploy-on-local) *(recommended)*
-- [CLI options](#cli-options)
-- [Docker](#-deploy-using-docker-image)
-- [Render](#deploy-to-render)
-- [Glitch](#-deploy-to-glitch-obsolete) *(obsolete)*
+- [Lokaal](#-lokaal-uitrollen) *(aanbevolen)*
+- [CLI-opties](#cli-opties)
+- [Docker](#-uitrollen-met-een-docker-image)
+- [Render](#uitrollen-op-render)
+- [Glitch](#-uitrollen-op-glitch-verouderd) *(verouderd)*
 
 </td>
 <td valign="top">
@@ -74,8 +74,8 @@ npm run start
 **💚 Community**
 
 - [Happy Automation!](#-happy-automation)
-- [Contact & Support](#-contact--support)
-- [Learning Resources](#-learning-resources)
+- [Contact en support](#-contact-en-support)
+- [Leermateriaal](#-leermateriaal)
 
 </td>
 </tr>
@@ -83,95 +83,110 @@ npm run start
 
 <img src="./assets/readme/divider.svg" width="100%" alt=""/>
 
-## 🦎 What is GAD?
+<a id="-wat-is-gad"></a>
 
-**GAD** was prepared and developed **only for testing purposes**. It's a full-stack sandbox that combines a graphical user interface, a REST API and integrated Swagger documentation, and it is intentionally built with **deliberate bugs** 🐛 and challenges that simulate the complexity of real-world projects.
+## 🦎 Wat is GAD?
 
-It's ideal for:
+**GAD** is uitsluitend ontwikkeld voor testdoeleinden. Het is een full-stack sandbox waarin een grafische interface, REST API, geïntegreerde Swagger-documentatie en verschillende toepassingsdomeinen samenkomen. De app bevat bewust **deliberate bugs** 🐛 en uitdagingen die aansluiten bij de complexiteit van praktijkprojecten.
 
-| 🎯 | Who / what |
+GAD is geschikt voor:
+
+| 🎯 | Doelgroep of toepassing |
 | :-: | :-- |
-| 🧑‍💻 | **Learning test automation** with Playwright, Cypress, Selenium, Postman, Supertest… |
-| 🔍 | **Refining QA techniques**: exploratory testing, bug hunting, API contract checks |
-| 🏗️ | **Building frameworks** against realistic, multi-domain applications |
-| 🎤 | **Workshops & interviews**: reproducible datasets and toggleable bugs |
+| 🧑‍💻 | **Testautomatisering leren** met Playwright, Cypress, Selenium, Postman, Supertest, enzovoort |
+| 🔍 | **QA-technieken verfijnen**: exploratory testing, bug hunting en API-contractcontroles |
+| 🏗️ | **Frameworks bouwen** voor realistische applicaties met meerdere domeinen |
+| 🎤 | **Workshops en interviews**: reproduceerbare datasets en bugs die aan of uit kunnen staan |
 
-<a id="module-map"></a>
+<a id="moduleoverzicht"></a>
 
-## 🗺️ Module map
+## 🗺️ Moduleoverzicht
 
 <div align="center">
-<img src="./assets/readme/modules.svg" width="100%" alt="GAD module map"/>
+<img src="./assets/readme/modules.svg" width="100%" alt="GAD moduleoverzicht"/>
 </div>
 
-## ✨ Features
+<a id="-functionaliteit"></a>
+
+## ✨ Functionaliteit
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 ### 📝 Testers Blog
-The main domain of the app.
-- **Resources**: articles, users, comments, labels, bookmarks, flashposts
-- **Engagement**: likes, comments, tags
-- **Insights**: statistics and charts (likes per user, comments per article…)
-- **Authentication** and **authorization** with user roles
+
+Het hoofdonderdeel van de app.
+
+- **Resources**: artikelen, users, comments, labels, bookmarks en flashposts
+- **Engagement**: likes, comments en tags
+- **Inzicht**: statistieken en charts
+- **Authentication** en **authorization** met user roles
 
 </td>
 <td width="50%" valign="top">
 
 ### 🧪 Practice Pages
-180+ pages of automation challenges:
-- iframes, file uploads, drag & drop
-- dynamic elements, banners, pop-ups
-- 2-factor authentication, captcha
-- labels, surveys, front-end and back-end logic
-- and many more tricky widgets
+
+Meer dan 180 oefeningpagina's:
+
+- Iframes, file uploads en drag & drop
+- Dynamische elementen, banners en pop-ups
+- 2-factor authentication en captcha
+- Labels, surveys en front-end- en back-endlogica
+- Veel andere uitdagende widgets
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### 🧩 Sub-applications
-Complete mini-products to test end to end:
-- 📚 **Book Shop**: catalogue, orders, payments, roles
-- 🎓 **Learning**: courses, lessons, progress, certificates
-- 💬 **GadTalk**: a social network with feeds and followers
-- 🐞 **Bug Hatch**: an issue tracker with analytics
-- 📈 **Projects**: dashboards and ROI calculators
+### 🧩 Sub-applicaties
+
+Volledige miniproducten voor end-to-endtesting:
+
+- 📚 **Book Shop**: catalogus, orders, payments en roles
+- 🎓 **Learning**: courses, lessons, progress en certificates
+- 💬 **GadTalk**: social network met feeds en followers
+- 🐞 **Bug Hatch**: issue tracker met analytics
+- 📈 **Projects**: dashboards en ROI-calculators
 
 </td>
 <td valign="top">
 
 ### 🎮 Games Arcade
-25+ games with scores and high scores:
-- Sudoku, Minesweeper, Maze, Hangman
-- Tic-tac-toe (hot-seat, bot, API-driven)
-- Quiz, Memorizer, Pong, Bug Eater, Regex Challenge…
-- Perfect for testing canvas, timing and state
+
+Meer dan 25 games met scores en highscores:
+
+- Sudoku, Minesweeper, Maze en Hangman
+- Tic-tac-toe, hot-seat, bot en API-driven versies
+- Quiz, Memorizer, Pong, Bug Eater en Regex Challenge
+- Geschikt voor het testen van canvas, timing en state
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### ⚙️ Dynamic configuration
-Adjust the application **easily from the UI**:
-- 🚩 **Feature flags**: enable or disable features
-- 🐛 **Bug flags**: inject or remove bugs on demand
-- 🔒 **Read-only mode**, custom port, SSL
-- 🗃️ Multiple **datasets** (tiny → big, empty, interview)
+### ⚙️ Dynamische configuratie
+
+Pas de applicatie eenvoudig aan vanuit de UI:
+
+- 🚩 **Feature flags**: functionaliteit in- of uitschakelen
+- 🐛 **Bug flags**: bugs indien nodig inschakelen
+- 🔒 **Read-only mode**, aangepaste poort en SSL
+- 🗃️ Meerdere **datasets**, van tiny en big tot empty en interview
 
 </td>
 <td valign="top">
 
-### 🛠️ Admin Backoffice & API
+### 🛠️ Admin Backoffice en API
+
 - 💾 **Database reset / restore** via REST endpoints
-- 🧮 **SQL playground** for experimenting with queries
-- 📘 **Swagger documentation** for the whole API
-- ⚡ **REST + WebSockets** back-end
-- 🛰️ Standalone **microservices** (QR, hasher, URL shortener, GraphQL to-do…)
+- 🧮 **SQL playground** voor het proberen van queries
+- 📘 **Swagger-documentatie** voor de volledige API
+- ⚡ Back-end met **REST** en **WebSockets**
+- 🛰️ Losse **microservices**, waaronder QR, hasher, URL shortener en GraphQL todo
 
 </td>
 </tr>
@@ -179,101 +194,97 @@ Adjust the application **easily from the UI**:
 
 <img src="./assets/readme/divider.svg" width="100%" alt=""/>
 
-## 🚀 Deployment
+## 🚀 Uitrollen
 
-| Method | Best for | Status |
+| Methode | Geschikt voor | Status |
 | :-- | :-- | :-: |
-| 💻 [Local](#-deploy-on-local) | Everyday learning and development | ✅ **Recommended** |
-| 🐋 [Docker](#-deploy-using-docker-image) | Local runs & CI/CD pipelines | ✅ |
-| ☁️ [Render](#deploy-to-render) | One-click cloud demo | ⚠️ Partial |
-| 🎏 [Glitch](#-deploy-to-glitch-obsolete) | – | ❌ Obsolete |
+| 💻 [Lokaal](#-lokaal-uitrollen) | Dagelijks leren en ontwikkelen | ✅ **Aanbevolen** |
+| 🐋 [Docker](#-uitrollen-met-een-docker-image) | Lokale uitvoeringen en CI/CD-pipelines | ✅ |
+| ☁️ [Render](#uitrollen-op-render) | Eenvoudige cloud-demo | ⚠️ Gedeeltelijk |
+| 🎏 [Glitch](#-uitrollen-op-glitch-verouderd) | – | ❌ Verouderd |
 
-### 💻 Deploy on Local
+<a id="-lokaal-uitrollen"></a>
 
-**Requirements**
+### 💻 Lokaal uitrollen
 
-- **node.js** installed (tested on **v20** and **v22**)
-- **git** installed
+**Vereisten**
 
-#### First use
+- Node.js geïnstalleerd, getest met **v20** en **v22**
+- Git geïnstalleerd
 
-1. Open the project root directory in cmd/terminal
-1. Clone the repository using `git clone ...`
-   - this is the **preferred way** to use this application
-1. Run `npm i`
-   - to install modules (don't use node.js global packages!)
-1. Run `npm run start`
-   - to start GAD
+#### Eerste gebruik
 
-The application will be available at `http://localhost:3000`
-
-#### Update version
-
-<details>
-<summary><b>📦 If you are using the zip package</b></summary>
-
-<br/>
-
-1. Download the zipped repository
-1. Unzip and replace your local instance of GAD
-1. Run `npm i` in the root directory
-   - to install new modules
-1. Run `npm run start`
-   - to start GAD
-
-</details>
-
-<details>
-<summary><b>🌿 If you are using a cloned repository</b></summary>
-
-<br/>
-
-1. Open the project root directory in cmd/terminal
-1. Pull the latest changes using `git pull`
-1. Run `npm i`
-   - to install new modules
-1. Run `npm run start`
-   - to start GAD
-
-</details>
-
-<details>
-<summary><b>♻️ If you have local changes (e.g. in the database)</b></summary>
-
-<br/>
-
-One possibility is to reset all your local changes and pull the new version. Using this method **you will lose all your local changes and data**!
-
-1. Open the project root directory in cmd/terminal
-1. Reset local changes and pull the latest changes using:
+1. Open de hoofdmap van het project in `cmd` of de terminal.
+2. Clone het repository:
+   ```bash
+   git clone ...
    ```
+3. Installeer de modules:
+   ```bash
+   npm i
+   ```
+4. Start GAD:
+   ```bash
+   npm run start
+   ```
+
+De applicatie is beschikbaar op `http://localhost:3000`.
+
+#### Versie bijwerken
+
+<details>
+<summary><b>📦 ZIP-package gebruiken</b></summary>
+
+1. Download het repository als ZIP.
+2. Pak het bestand uit en vervang je lokale GAD-map.
+3. Voer `npm i` uit in de hoofdmap.
+4. Start GAD met `npm run start`.
+
+</details>
+
+<details>
+<summary><b>🌿 Een gekloonde repository gebruiken</b></summary>
+
+1. Open de hoofdmap van het project.
+2. Haal de laatste wijzigingen op met `git pull`.
+3. Voer `npm i` uit.
+4. Start GAD met `npm run start`.
+
+</details>
+
+<details>
+<summary><b>♻️ Lokale wijzigingen gebruiken, bijvoorbeeld in de database</b></summary>
+
+Je kunt alle lokale wijzigingen verwijderen en vervolgens de nieuwe versie ophalen. Hierbij **gaan alle lokale wijzigingen en gegevens verloren**.
+
+1. Open de hoofdmap van het project.
+2. Voer uit:
+   ```bash
    git reset --hard HEAD
    git pull
    ```
-1. Run `npm i`
-   - to install new modules
-1. Run `npm run start`
-   - to start GAD
+3. Voer `npm i` uit.
+4. Start GAD met `npm run start`.
 
 </details>
 
-<a id="cli-options"></a>
+<a id="cli-opties"></a>
 
-### ⌨️ CLI options
+### ⌨️ CLI-opties
 
 > [!TIP]
-> CLI (Command Line Interface) is an interface that allows you to interact with the application using commands in the terminal.
+> De CLI (Command Line Interface) laat je via commando's in de terminal met de applicatie communiceren.
 
-| Option | Description |
+| Optie | Beschrijving |
 | :-- | :-- |
-| `READ_ONLY=1` | Run in Read Only mode. This disables all POST, PUT, and PATCH methods, besides login. |
-| `PORT=3001` | Run on selected port. GAD runs on default port `3000`. |
-| `DB="db_name"` | Use selected database file. GAD uses `db.json` as default database. Example (for PowerShell): `$env:DB="db-base-big"; npm run start` |
+| `READ_ONLY=1` | Start in read-only mode. Alle `POST`, `PUT` en `PATCH` requests worden uitgeschakeld, behalve login. |
+| `PORT=3001` | Start op de gekozen poort. GAD gebruikt standaard poort `3000`. |
+| `DB="db_name"` | Gebruik het gekozen databasebestand. GAD gebruikt standaard `db.json`. Voorbeeld in PowerShell: `$env:DB="db-base-big"; npm run start` |
 
 > [!WARNING]
-> ⚠️ Any environment variables set in the terminal will be used by the application. If you want to run the application without any options, make sure to clear the environment variables.
+> Omgevingsvariabelen die in de terminal zijn ingesteld, worden door de applicatie gebruikt. Verwijder ongewenste omgevingsvariabelen voordat je GAD start zonder opties.
 
-**Running with CLI options**, e.g.:
+**Voorbeelden voor het starten met CLI-opties:**
 
 <table>
 <tr><th>PowerShell</th><th>Bash</th><th>Windows Cmd</th></tr>
@@ -302,134 +313,120 @@ set PORT=3001 && npm run start
 </tr>
 </table>
 
-### 🐋 Deploy using Docker image
+<a id="-uitrollen-met-een-docker-image"></a>
 
-This method can be used locally and in CI/CD services (GitHub Actions, GitLab CI etc.).
+### 🐋 Uitrollen met een Docker image
 
-**Prerequisites:** the latest Docker installed.
+Deze methode kan lokaal en in CI/CD-diensten worden gebruikt, zoals GitHub Actions en GitLab CI.
 
-Get the latest image:
+**Vereiste:** de nieuwste Docker-versie.
+
+Start de nieuwste image:
 
 ```bash
 docker run -p 3000:3000 -d jaktestowac/gad
 ```
 
-or a specific version:
+Of start een specifieke versie:
 
 ```bash
 docker run -p 3000:3000 -d jaktestowac/gad:2.5.5
 ```
 
-The application should be running at http://localhost:3000/
+De applicatie draait daarna op `http://localhost:3000/`.
 
-Images are available at: [🐋 hub.docker.com/r/jaktestowac/gad](https://hub.docker.com/r/jaktestowac/gad)
+Meer informatie en images: [🐋 hub.docker.com/r/jaktestowac/gad](https://hub.docker.com/r/jaktestowac/gad)
 
-<a href="https://hub.docker.com/r/jaktestowac/gad/tags"><img src="https://img.shields.io/docker/v/jaktestowac/gad?sort=semver&style=for-the-badge&logo=docker&logoColor=white&label=latest%20image&labelColor=1a1033&color=0369a1" alt="Latest Docker image"/></a>
+<a href="https://hub.docker.com/r/jaktestowac/gad/tags"><img src="https://img.shields.io/docker/v/jaktestowac/gad?sort=semver&style=for-the-badge&logo=docker&logoColor=white&label=latest%20image&labelColor=1a1033&color=0369a1" alt="Nieuwste Docker image"/></a>
 <a href="https://hub.docker.com/r/jaktestowac/gad"><img src="https://img.shields.io/docker/pulls/jaktestowac/gad?style=for-the-badge&logo=docker&logoColor=white&label=pulls&labelColor=1a1033&color=0369a1" alt="Docker pulls"/></a>
-<a href="https://hub.docker.com/r/jaktestowac/gad/tags"><img src="https://img.shields.io/docker/image-size/jaktestowac/gad/latest?style=for-the-badge&logo=docker&logoColor=white&label=image%20size&labelColor=1a1033&color=5b3fd6" alt="Docker image size"/></a>
+<a href="https://hub.docker.com/r/jaktestowac/gad/tags"><img src="https://img.shields.io/docker/image-size/jaktestowac/gad/latest?style=for-the-badge&logo=docker&logoColor=white&label=image%20size&labelColor=1a1033&color=5b3fd6" alt="Docker image-grootte"/></a>
 
-<a id="deploy-to-render"></a>
+<a id="uitrollen-op-render"></a>
 
-### ☁️ Deploy to Render
+### ☁️ Uitrollen op Render
 
-Render is a popular Heroku-like PaaS with a free tier and a "Deploy to Render" button for one-click deploys.
+Render is een PaaS die lijkt op Heroku en een gratis tier biedt. Via een deploy-knop kan GAD in één keer worden geïnstalleerd.
 
-1. Create a free account at https://dashboard.render.com/register
-1. After successful registration, hit the button:
+1. Maak een gratis account aan op `https://dashboard.render.com/register`.
+2. Klik na registratie op de deploy-knop:
 
    [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jaktestowac/gad-gui-api-demo)
 
-1. Name your app
-1. Hit `Apply`
-1. Wait a while and click the link to the project `GUI API Demo`
-1. Click the link to open the app (under the project name and repository)
-1. Enjoy 750 free hours of service per month
+3. Geef de app een naam.
+4. Klik op `Apply`.
+5. Wacht tot de deployment gereed is en open het project `GUI API Demo`.
+6. Open de applicatie via de link onder de projectnaam en het repository.
+7. Geniet van maximaal 750 gratis service-uren per maand.
 
 > [!NOTE]
-> When deploying GAD on Render, the application may not function fully due to the limitations of the Render platform. However, we are making every effort to ensure the highest possible compatibility.
+> GAD werkt mogelijk niet volledig op Render vanwege platformbeperkingen. Er wordt gewerkt aan de hoogst mogelijke compatibiliteit.
 
-### 🎏 Deploy to Glitch (obsolete)
+<a id="-uitrollen-op-glitch-verouderd"></a>
+
+### 🎏 Uitrollen op Glitch (verouderd)
 
 > [!WARNING]
-> **⚠️ This deployment method is obsolete and no longer recommended.**
+> **Deze deploymentmethode is verouderd en wordt niet meer aanbevolen.**
 >
-> Glitch has changed their [platform policies](https://blog.glitch.com/post/changes-are-coming-to-glitch/) and this deployment method may no longer work as expected. Please use one of the other deployment methods instead.
+> Glitch heeft het [platformbeleid](https://blog.glitch.com/post/changes-are-coming-to-glitch/) aangepast. Deze methode werkt mogelijk niet meer zoals verwacht. Gebruik liever een andere deploymentmethode.
 
 <details>
-<summary>Legacy instructions</summary>
+<summary>Verouderde instructies</summary>
 
 <br/>
 
-~~No account needed - but your project will be deleted in 5 days.~~
+~~Geen account nodig, maar het project wordt na 5 dagen verwijderd.~~
 
-~~After clicking the button below, wait a minute or two to finish deployment.~~
+~~Na het klikken op de knop hieronder duurt het één à twee minuten voordat de deployment gereed is.~~
 
 ~~[![Remix on Glitch](https://cdn.glitch.me/2703baf2-b643-4da7-ab91-7ee2a2d00b5b%2Fremix-button-v2.svg)](https://glitch.com/edit/#!/import/github/jaktestowac/gad-gui-api-demo)~~
 
-~~To see the website: go to the bottom buttons, click `🔎PREVIEW`, choose `👯Preview in a new window`.~~
+~~Klik op de onderste knop `🔎 PREVIEW` en kies `👯 Preview in a new window` om de website te openen.~~
 
 </details>
 
 <img src="./assets/readme/divider.svg" width="100%" alt=""/>
 
+<a id="-happy-automation"></a>
+
 ## 🎉 Happy Automation!
 
-We hope you'll have a great time testing and automating this application! The challenges and features are designed to help you grow your testing skills while having fun.
+Hopelijk heb je veel plezier met het testen en automatiseren van deze applicatie. De uitdagingen en functionaliteit zijn ontworpen om je testvaardigheden te ontwikkelen én om te leren door te doen.
 
-If you have ideas for improvements or encounter any issues, please open an issue on our [GitHub repository](https://github.com/jaktestowac/gad-gui-api-demo/issues). Your feedback helps make GAD better for everyone!
+Heb je verbeterideeën of kom je een probleem tegen? Open dan een issue in ons [GitHub repository](https://github.com/jaktestowac/gad-gui-api-demo/issues). Je feedback helpt GAD voor iedereen beter te maken.
 
-📢 Looking forward to your contributions and happy testing! 🦎
+📢 We kijken uit naar je bijdragen. Veel plezier met testen! 🦎
 
-## 📞 Contact & Support
+<a id="-contact-en-support"></a>
+
+## 📞 Contact en support
 
 <div align="center">
 
-<a href="https://jaktestowac.pl"><img src="https://img.shields.io/badge/website-jaktestowac.pl-007c91?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1a1033" alt="Website"/></a>
-<a href="https://www.linkedin.com/company/jaktestowac/"><img src="https://img.shields.io/badge/linkedin-jaktestowac-0369a1?style=for-the-badge&labelColor=1a1033" alt="LinkedIn"/></a>
-<a href="https://discord.gg/mUAqQ7FUaZ"><img src="https://img.shields.io/badge/discord-Polish%20Playwright%20Community-5b3fd6?style=for-the-badge&logo=discord&logoColor=white&labelColor=1a1033" alt="Discord"/></a>
-<a href="https://github.com/jaktestowac/gad-gui-api-demo/issues"><img src="https://img.shields.io/github/issues/jaktestowac/gad-gui-api-demo?style=for-the-badge&logo=github&logoColor=white&label=issues&labelColor=1a1033&color=c2185b" alt="Open issues"/></a>
-<a href="https://github.com/jaktestowac/gad-gui-api-demo/graphs/contributors"><img src="https://img.shields.io/github/contributors/jaktestowac/gad-gui-api-demo?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1033&color=1b7f3b" alt="Contributors"/></a>
-
+<a href="https://jaktestowac.pl"><img src="https://img.shields.io/badge/website-jaktestowac.pl-007c91?style=for-the-badge&logo=googlechrome&logoColor=white&labelColor=1a1033" alt="Website"/></a
 </div>
 
-- 📧 **Support**: check our website for contact details
+- 📧 **Support**: kijk op onze website voor contactgegevens
 
-## 📚 Learning Resources
+<a id="-leermateriaal"></a>
 
-We have gathered a collection of resources to help you learn and master Playwright, both in Polish and English. Whether you're a beginner or an advanced user, these resources will help you enhance your skills and knowledge.
-
-### 🇵🇱 Polish Resources
-
-- [TypeScript for Testers - Express Introduction](https://jaktestowac.pl/tsx/) - Free (4h+) course on TypeScript for Testers
-- [JavaScript and TypeScript for Testers](https://jaktestowac.pl/js-ts/) - Comprehensive (13h+) course on JavaScript and TypeScript for testers, with practical examples and exercises
-- [Professional Test Automation with Playwright](https://jaktestowac.pl/playwright/) - Comprehensive (100h+) course on Playwright, test automation, CI/CD and test architecture
-- [Back-end Test Automation](https://jaktestowac.pl/api/) - Comprehensive (45h+) course on Back-end Test Automation with Postman, Mocha, Chai, and Supertest
-- [Free Playwright Resources](https://jaktestowac.pl/darmowy-playwright/) - Comprehensive and Free Polish learning materials
-- [Playwright Basics](https://www.youtube.com/playlist?list=PLfKhn9AcZ-cD2TCB__K7NP5XARaCzZYn7) - YouTube series (Polish)
-- [Playwright Elements](https://www.youtube.com/playlist?list=PLfKhn9AcZ-cAcpd-XN4pKeo-l4YK35FDA) - Advanced concepts (Polish)
-- [Playwright MCP](https://www.youtube.com/playlist?list=PLfKhn9AcZ-cCqD34AG5YRejujaBqCBgl4) - MCP course (Polish)
-- [Discord Community](https://discord.gg/mUAqQ7FUaZ) - First Polish Playwright community!
-- [Playwright Info](https://playwright.info/) - first and only Polish Playwright blog
-
-#### 🤖 AI_Testers
-
-<div align="center">
+## <div align="center">
 <a href="https://aitesters.pl">
 <img src="./assets/aitesters-header-photo.jpg" alt="AI Testers Logo" height="400"/>
 </a>
 </div>
 
-Gain an edge by combining AI knowledge with the most popular tools in the IT market.
-We'll show you how to accelerate with AI and build a professional test automation framework. 😉
+Versterk je vaardigheden door AI-kennis te combineren met populaire tools in de IT-sector.
+Ontdek hoe je met AI sneller werkt en een professioneel testautomatiseringsframework bouwt. 😉
 
-- [AI_Testers](https://aitesters.pl) - Main page about AI_Testers Program
-- [AI_Testers LinkedIn](https://www.linkedin.com/company/aitesters) - Follow us on LinkedIn
+- [AI_Testers](https://aitesters.pl) - Hoofdpagina van het AI_Testers-programma
+- [AI_Testers LinkedIn](https://www.linkedin.com/company/aitesters) - Volg ons op LinkedIn
 
-### 🇬🇧 English Resources
+### 🇬🇧 Engelse resources
 
-- [VS Code Extensions](https://marketplace.visualstudio.com/publishers/jaktestowac-pl) - Our free Playwright plugins
+- [VS Code Extensions](https://marketplace.visualstudio.com/publishers/jaktestowac-pl) - Onze gratis Playwright-plugins
 
-_PS. For more resources and updates, follow us on our [website](https://jaktestowac.pl) and [GitHub](https://github.com/jaktestowac)._
+_PS. Volg onze [website](https://jaktestowac.pl) en [GitHub](https://github.com/jaktestowac) voor meer resources en updates._
 
 <img src="./assets/readme/divider.svg" width="100%" alt=""/>
 
@@ -437,8 +434,8 @@ _PS. For more resources and updates, follow us on our [website](https://jaktesto
 
 <img src="./assets/gad-header.png" alt="GAD" width="120"/>
 
-**Powered by the [jaktestowac.pl](https://www.jaktestowac.pl) team** 💚❤️
+**Ondersteund door het team van [jaktestowac.pl](https://www.jaktestowac.pl)** 💚❤️
 
-[🔝 Back to top](#introduction)
+[🔝 Terug naar boven](#introduction)
 
 </div>
